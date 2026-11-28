@@ -1,8 +1,12 @@
 import { Routes, Route } from "react-router";
 import Navbar from "./components/Navbar.jsx";
-import HalamanDaftar from "./pages/HalamanDaftar.jsx";
+import RuteTerlindungi from "./components/RuteTerlindungi.jsx";
+import HalamanKatalog from "./pages/HalamanKatalog.jsx";
 import HalamanDetail from "./pages/HalamanDetail.jsx";
 import HalamanFavorit from "./pages/HalamanFavorit.jsx";
+import HalamanMasuk from "./pages/HalamanMasuk.jsx";
+import HalamanDaftar from "./pages/HalamanDaftar.jsx";
+import HalamanAdmin from "./pages/HalamanAdmin.jsx";
 import HalamanTidakDitemukan from "./pages/HalamanTidakDitemukan.jsx";
 
 function App() {
@@ -12,14 +16,23 @@ function App() {
         <Navbar />
 
         <Routes>
-          <Route path="/" element={<HalamanDaftar />} />
+          <Route path="/" element={<HalamanKatalog />} />
           <Route path="/tanaman/:id" element={<HalamanDetail />} />
           <Route path="/favorit" element={<HalamanFavorit />} />
+          <Route path="/masuk" element={<HalamanMasuk />} />
+          <Route path="/daftar" element={<HalamanDaftar />} />
+          <Route
+            path="/admin"
+            element={
+              <RuteTerlindungi>
+                <HalamanAdmin />
+              </RuteTerlindungi>
+            }
+          />
           <Route path="*" element={<HalamanTidakDitemukan />} />
         </Routes>
       </div>
 
-      {/* Bagian Footer Hak Cipta di luar Routes agar selalu tampil */}
       <footer className="mt-16 py-6 text-center text-sm text-emerald-700 border-t border-emerald-200 bg-white/50">
         <p>&copy; 2026 PlantHouse. Hak Cipta Dilindungi.</p>
       </footer>
