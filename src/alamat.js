@@ -1,0 +1,1 @@
+export const ALAMAT_API = "http://localhost:3001/planthouse";
