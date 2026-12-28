@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router";
-import { ALAMAT_API } from "../alamat.js";
+import { ALAMAT_TANAMAN } from "../alamat.js";
 import { useFavorit } from "../FavoritContext.jsx";
 
 function HalamanDetail() {
@@ -14,7 +14,7 @@ function HalamanDetail() {
       setStatus("memuat");
 
       try {
-        const respons = await fetch(`${ALAMAT_API}/${id}`);
+        const respons = await fetch(`${ALAMAT_TANAMAN}/${id}`);
 
         if (respons.status === 404) {
           setStatus("tidak-ada");

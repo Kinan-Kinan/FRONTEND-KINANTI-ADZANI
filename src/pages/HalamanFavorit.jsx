@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
-import { ALAMAT_API } from "../alamat.js";
+import { ALAMAT_TANAMAN } from "../alamat.js";
 import { useFavorit } from "../FavoritContext.jsx";
 
 function HalamanFavorit() {
@@ -11,7 +11,7 @@ function HalamanFavorit() {
   useEffect(() => {
     async function ambilData() {
       try {
-        const respons = await fetch(ALAMAT_API);
+        const respons = await fetch(ALAMAT_TANAMAN);
         if (!respons.ok) {
           throw new Error("Gagal mengambil data tanaman");
         }

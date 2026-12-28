@@ -1,8 +1,7 @@
 import { Link } from "react-router";
 
-// Komentar alasan: Komponen Kartu menyusun struktur visual tanaman, gambar, status ketersediaan, dan tombol hapus sesuai desain asli
+// Komponen Kartu menyusun struktur visual tanaman, gambar, status ketersediaan, dan tombol hapus opsional
 function Kartu({ item, onHapus }) {
-  // Menentukan label dan warna badge berdasarkan status ketersediaan (true/false)
   const statusTeks = item.tersedia ? "Tersedia" : "Habis";
   const statusWarna = item.tersedia
     ? "bg-emerald-100 text-emerald-800"
@@ -17,7 +16,6 @@ function Kartu({ item, onHapus }) {
           alt={item.nama}
           className="w-full h-full object-cover"
           onError={(e) => {
-            // Cadangan gambar jika terjadi kesalahan pada path
             e.target.src =
               "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=500&q=80";
           }}
@@ -37,7 +35,6 @@ function Kartu({ item, onHapus }) {
             {item.kategori}
           </span>
           <h3 className="font-bold text-lg text-emerald-950 mb-4">
-            {/* Komentar alasan: Link dipakai agar perpindahan ke halaman detail tidak memuat ulang halaman dan tidak mereset state */}
             <Link
               to={`/tanaman/${item.id}`}
               className="hover:text-emerald-700 transition-colors"
@@ -55,13 +52,16 @@ function Kartu({ item, onHapus }) {
             </span>
           </div>
 
-          {/* Tombol Hapus */}
-          <button
-            onClick={onHapus}
-            className="w-full bg-red-50 text-red-600 hover:bg-red-100 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
-          >
-            Hapus
-          </button>
+          {/* Tombol Hapus hanya muncul jika prop onHapus diberikan */}
+          {onHapus && (
+            <button
+              type="button"
+              onClick={onHapus}
+              className="w-full bg-red-50 text-red-600 hover:bg-red-100 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
+            >
+              Hapus
+            </button>
+          )}
         </div>
       </div>
     </div>

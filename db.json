@@ -54,5 +54,12 @@
       "gambar": "images/tabebuya.jpg",
       "deskripsi": "Pohon hias luar ruangan yang dikenal dengan mekar bunganya yang rimbun saat cuaca cerah."
     }
+  ],
+  "users": [
+    {
+      "email": "kinantiadzani@gmail.com",
+      "password": "$2a$10$CJ19AkHUgBAyN.rXVDGl/.uZmuSDe3HaZsC2Nwh2LNL0ofB13KoZ2",
+      "id": 1
+    }
   ]
 }
